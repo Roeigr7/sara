@@ -7,7 +7,7 @@ import { CheckIcon } from "./Icons";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "w-full rounded-xl border border-line bg-white px-4 py-3.5 text-lg text-ink placeholder:text-muted/70 transition-colors focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/30 aria-[invalid=true]:border-red-700";
+  "w-full rounded-xl border border-line bg-white px-4 py-3.5 text-lg text-ink placeholder:text-muted/70 transition-colors focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/30 aria-[invalid=true]:border-red-700";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -61,11 +61,11 @@ export default function ContactForm() {
   if (status === "sent") {
     return (
       <div role="status" className="rounded-2xl border border-line bg-paper p-8 text-center">
-        <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-brass-soft text-brass">
+        <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-sage text-olive">
           <CheckIcon className="size-7" />
         </span>
-        <p className="font-serif text-2xl font-bold">תודה, הפרטים התקבלו</p>
-        <p className="mt-2 text-ink-soft">נחזור אליכם בהקדם האפשרי.</p>
+        <p className="text-2xl font-semibold">תודה, הפרטים התקבלו</p>
+        <p className="mt-2 text-ink/80">נחזור אליכם בהקדם האפשרי.</p>
       </div>
     );
   }
@@ -75,7 +75,7 @@ export default function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-1.5 block font-semibold">
-            שם מלא <span aria-hidden className="text-brass">*</span>
+            שם מלא <span aria-hidden className="text-olive">*</span>
           </label>
           <input
             id="name"
@@ -95,7 +95,7 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor="phone" className="mb-1.5 block font-semibold">
-            טלפון <span aria-hidden className="text-brass">*</span>
+            טלפון <span aria-hidden className="text-olive">*</span>
           </label>
           <input
             id="phone"
@@ -148,7 +148,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full rounded-full bg-ink px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-navy disabled:opacity-70"
+        className="w-full rounded-full bg-ink px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-olive disabled:opacity-70"
       >
         {status === "sending" ? "שולח…" : "שלחו ואחזור אליכם"}
       </button>

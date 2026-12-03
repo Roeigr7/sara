@@ -14,8 +14,8 @@ export default function AccessibilityPage() {
     <>
       <Header />
       <main id="main" className="mx-auto max-w-3xl px-5 py-16 lg:py-24">
-        <h1 className="font-serif text-4xl font-bold lg:text-5xl">הצהרת נגישות</h1>
-        <div className="mt-8 space-y-6 text-lg leading-relaxed text-ink-soft [&_h2]:mt-10 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink">
+        <h1 className="text-4xl font-semibold lg:text-5xl">הצהרת נגישות</h1>
+        <div className="mt-8 space-y-6 text-lg leading-relaxed text-ink/80 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink">
           <p>
             אנו רואים חשיבות רבה במתן שירות שוויוני לכל הפונים, ובכלל זה לאנשים עם מוגבלות ולאנשים מבוגרים. האתר נבנה
             בהתאם לתקן הישראלי ת״י 5568, המבוסס על הנחיות WCAG 2.1 ברמה AA, ככל שניתן.

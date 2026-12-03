@@ -6,14 +6,14 @@ import { PhoneIcon, WhatsAppIcon } from "./Icons";
 export default function Footer() {
   return (
     <>
-      <footer className="bg-navy pb-28 pt-16 text-white/80 lg:pb-12">
+      <footer className="border-t border-white/10 bg-ink pb-28 pt-16 text-white/80 lg:pb-12">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
               <span className="rounded-lg bg-white p-1.5">
                 <Image src="/moz.png" alt="" width={40} height={30} className="h-6 w-auto" />
               </span>
-              <span className="font-serif text-xl font-bold text-white">{OFFICE_NAME}</span>
+              <span className="text-xl font-semibold text-white">{OFFICE_NAME}</span>
             </div>
             <p className="mt-4 text-base leading-relaxed">
               משפט אזרחי, מעמד אישי, צוואות, ייפוי כוח מתמשך ונדל״ן. יחס אישי, מקצועיות ושקיפות.
@@ -21,7 +21,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="תחומי עיסוק">
-            <h2 className="text-lg font-bold text-white">תחומי עיסוק</h2>
+            <h2 className="text-lg font-semibold text-white">תחומי עיסוק</h2>
             <ul className="mt-3 space-y-1.5 text-base">
               {SERVICES.map((s) => (
                 <li key={s.id}>
@@ -34,7 +34,7 @@ export default function Footer() {
           </nav>
 
           <div>
-            <h2 className="text-lg font-bold text-white">יצירת קשר</h2>
+            <h2 className="text-lg font-semibold text-white">יצירת קשר</h2>
             <ul className="mt-3 space-y-1.5 text-base">
               <li>
                 <a href={`tel:${PHONE_TEL}`} className="hover:text-white">
@@ -46,7 +46,9 @@ export default function Footer() {
                   {EMAIL}
                 </a>
               </li>
-              <li>א׳–ה׳ 9:00–18:00</li>
+              <li>
+                א׳–ה׳ <bdi dir="ltr">9:00–18:00</bdi>
+              </li>
             </ul>
           </div>
         </div>
@@ -64,11 +66,11 @@ export default function Footer() {
 
       {/* Mobile: always-visible call / WhatsApp bar */}
       <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2 border-t border-line bg-paper/95 p-2.5 backdrop-blur lg:hidden">
-        <a href={`tel:${PHONE_TEL}`} className="flex items-center justify-center gap-2 rounded-full bg-ink py-3.5 text-lg font-bold text-white">
+        <a href={`tel:${PHONE_TEL}`} className="flex items-center justify-center gap-2 rounded-full bg-ink py-3.5 text-lg font-semibold text-white">
           <PhoneIcon />
           התקשרו
         </a>
-        <a href={whatsappLink()} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-full bg-wa py-3.5 text-lg font-bold text-white">
+        <a href={whatsappLink()} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-full bg-wa py-3.5 text-lg font-semibold text-white">
           <WhatsAppIcon />
           וואטסאפ
         </a>
@@ -80,7 +82,7 @@ export default function Footer() {
         target="_blank"
         rel="noopener"
         aria-label="שליחת הודעת וואטסאפ"
-        className="fixed bottom-6 left-6 z-50 hidden items-center gap-2 rounded-full bg-wa px-5 py-3.5 font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 lg:inline-flex"
+        className="fixed bottom-6 left-6 z-50 hidden items-center gap-2 rounded-full bg-wa px-5 py-3.5 font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 lg:inline-flex"
       >
         <WhatsAppIcon className="size-6" />
         דברו איתנו

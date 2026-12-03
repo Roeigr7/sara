@@ -2,7 +2,8 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
-import { ArrowIcon, CheckIcon, ClockIcon, MailIcon, PhoneIcon, ServiceIcon, WhatsAppIcon } from "@/components/Icons";
+import TopicPicker from "@/components/TopicPicker";
+import { ClockIcon, MailIcon, PhoneIcon, ServiceIcon, WhatsAppIcon } from "@/components/Icons";
 import { EMAIL, FAQ, PHONE_DISPLAY, PHONE_TEL, SERVICES, whatsappLink } from "@/lib/contact";
 import { siteUrl } from "@/lib/site";
 
@@ -25,24 +26,15 @@ const VALUES = [
 ];
 
 const STEPS = [
-  { t: "פונים אלינו", d: "בטלפון, בוואטסאפ או בטופס. מספרים בקצרה במה מדובר." },
-  { t: "פגישת היכרות", d: "במשרד או בטלפון. עוברים יחד על המצב ועל האפשרויות." },
-  { t: "טיפול וליווי", d: "מכינים את המסמכים ומלווים אתכם עד שהכול מסודר." },
+  { t: "פונים", d: "בטלפון, בוואטסאפ או בטופס. מספרים בקצרה במה מדובר." },
+  { t: "נפגשים", d: "במשרד או בטלפון. עוברים יחד על המצב ועל האפשרויות." },
+  { t: "מסדרים", d: "מכינים את המסמכים ומלווים אתכם עד שהכול סגור." },
 ];
 
-const btnPrimary =
-  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-ink px-7 py-4 text-lg font-bold text-white transition-colors hover:bg-navy";
-const btnWa =
-  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border-2 border-wa bg-white px-7 py-3.5 text-lg font-bold text-wa transition-colors hover:bg-wa hover:text-white";
+const featured = SERVICES.filter((s) => s.id === "wills" || s.id === "poa");
+const others = SERVICES.filter((s) => s.id !== "wills" && s.id !== "poa");
 
-function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return (
-    <p className={`mb-4 flex items-center gap-3 text-base font-semibold tracking-wide ${light ? "text-brass-soft" : "text-brass"}`}>
-      <span className="rule" aria-hidden />
-      {children}
-    </p>
-  );
-}
+const h2 = "text-[2rem] leading-tight sm:text-[2.6rem]";
 
 export default function Home() {
   return (
@@ -51,47 +43,24 @@ export default function Home() {
       <Header />
 
       <main id="main">
-        {/* ── Hero ───────────────────────────────────────── */}
-        <section aria-labelledby="hero-title" className="relative overflow-hidden">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 md:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-24">
-            <div>
-              <p className="rise mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-paper px-4 py-1.5 text-base text-ink-soft">
-                <span className="size-2 rounded-full bg-brass" aria-hidden />
-                משפט אזרחי · מעמד אישי · צוואות · נדל״ן
-              </p>
-              <h1 id="hero-title" className="rise-2 font-serif text-[2.6rem] font-bold leading-[1.15] text-ink sm:text-5xl lg:text-[3.6rem]">
+        {/* Hero: who she is, and an immediate way to reach her about the right topic */}
+        <section aria-labelledby="hero-title">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-10 md:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:pb-24">
+            <div className="flex flex-col justify-center">
+              <h1 id="hero-title" className="text-[2.75rem] leading-[1.08] sm:text-6xl lg:text-[4.4rem]">
                 עורכת דין
                 <br />
                 שרה מיכל אדרי
               </h1>
-              <p className="rise-3 mt-6 max-w-xl text-xl leading-relaxed text-ink-soft">
-                ליווי משפטי אישי וסבלני בעריכת צוואות, ייפוי כוח מתמשך, דיני משפחה ועסקאות נדל״ן. מסבירה כל צעד בשפה
-                פשוטה, כדי שתדעו בדיוק איפה אתם עומדים.
+              <p className="mt-6 max-w-[34rem] text-xl leading-relaxed text-muted sm:text-[1.35rem]">
+                צוואות, ייפוי כוח מתמשך, ענייני משפחה ונדל״ן. ליווי אישי וסבלני, עם הסבר ברור בכל שלב.
               </p>
-
-              <div className="rise-3 mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href={`tel:${PHONE_TEL}`} className={btnPrimary}>
-                  <PhoneIcon />
-                  התקשרו: <span dir="ltr">{PHONE_DISPLAY}</span>
-                </a>
-                <a href={whatsappLink()} target="_blank" rel="noopener" className={btnWa}>
-                  <WhatsAppIcon />
-                  שלחו וואטסאפ
-                </a>
+              <div className="mt-9">
+                <TopicPicker />
               </div>
-
-              <ul className="mt-8 grid gap-2.5 text-ink-soft sm:grid-cols-2">
-                {["יחס אישי ודיסקרטי", "הסברים בשפה פשוטה", "פגישות במשרד או בטלפון", "זמינות גם בוואטסאפ"].map((t) => (
-                  <li key={t} className="flex items-center gap-2.5">
-                    <CheckIcon className="size-5 shrink-0 text-brass" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
             </div>
 
-            <figure className="relative mx-auto w-full max-w-md lg:max-w-none">
-              <div className="absolute -inset-3 -z-10 hidden sm:block translate-x-4 translate-y-4 rounded-[2rem] border border-brass/40" aria-hidden />
+            <div className="relative">
               <Image
                 src="/sara.jpg"
                 alt="עורכת הדין שרה מיכל אדרי יושבת ליד שולחן העבודה במשרדה"
@@ -99,28 +68,90 @@ export default function Home() {
                 height={886}
                 loading="eager"
                 fetchPriority="high"
-                sizes="(min-width: 1024px) 520px, (min-width: 640px) 448px, 92vw"
-                className="aspect-[5/4] w-full rounded-[1.75rem] object-cover shadow-[0_30px_60px_-30px_rgba(24,34,47,0.45)]"
+                sizes="(min-width: 1024px) 480px, 92vw"
+                className="aspect-[4/3] w-full rounded-[1.75rem] object-cover object-[60%_30%] lg:aspect-[4/5] lg:h-full"
               />
-              <figcaption className="absolute -bottom-6 start-6 rounded-2xl border border-line bg-paper px-5 py-3 shadow-lg">
-                <span className="block font-serif text-lg font-bold">יחס אישי לכל לקוח</span>
-                <span className="block text-base text-muted">עורכת הדין מלווה אתכם בעצמה</span>
-              </figcaption>
-            </figure>
+              <div className="absolute bottom-4 start-4 flex items-center gap-2 rounded-full bg-paper/95 px-4 py-2 text-base shadow-sm">
+                <span className="size-2.5 rounded-full bg-wa" aria-hidden />
+                פגישות במשרד או בטלפון
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* ── About ──────────────────────────────────────── */}
-        <section id="about" aria-labelledby="about-title" className="border-y border-line bg-paper py-20 lg:py-28">
-          <div className="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-2 lg:gap-20">
+        {/* Practical facts in one quiet row */}
+        <section aria-label="פרטים שימושיים" className="border-y border-line">
+          <ul className="mx-auto grid max-w-6xl gap-y-4 px-5 py-6 text-lg sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
+            <li className="flex items-center gap-3">
+              <ClockIcon className="size-6 shrink-0 text-olive" />
+              <span>
+                א׳–ה׳ <bdi dir="ltr">9:00–18:00</bdi>, ו׳ בתיאום
+              </span>
+            </li>
+            <li className="flex items-center gap-3">
+              <PhoneIcon className="size-6 shrink-0 text-olive" />
+              <a href={`tel:${PHONE_TEL}`} className="underline-offset-4 hover:underline">
+                <span dir="ltr">{PHONE_DISPLAY}</span>
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <MailIcon className="size-6 shrink-0 text-olive" />
+              <a href={`mailto:${EMAIL}`} dir="ltr" className="truncate underline-offset-4 hover:underline">
+                {EMAIL}
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        {/* Services: the two most requested lead, the rest follow as a list */}
+        <section id="services" aria-labelledby="services-title" className="py-20 lg:py-28">
+          <div className="mx-auto max-w-6xl px-5">
+            <h2 id="services-title" className={h2}>
+              תחומי עיסוק
+            </h2>
+            <p className="mt-3 max-w-2xl text-lg text-muted">מתכנון מסודר של העתיד ועד ליווי בעסקה או בהליך.</p>
+
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {featured.map((s) => (
+                <article key={s.id} className="flex flex-col rounded-[1.5rem] bg-sage p-7 sm:p-9">
+                  <ServiceIcon id={s.id} className="size-9 text-olive" />
+                  <h3 className="mt-5 text-[1.75rem] leading-snug">{s.title}</h3>
+                  <p className="mt-3 flex-1 text-lg leading-relaxed text-ink/85">{s.text}</p>
+                  <a
+                    href={whatsappLink(`שלום עו״ד אדרי, אשמח לייעוץ בנושא ${s.title}.`)}
+                    target="_blank"
+                    rel="noopener"
+                    className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold text-white transition-colors hover:bg-olive"
+                  >
+                    <WhatsAppIcon className="size-5" />
+                    לשאלה על {s.short}
+                  </a>
+                </article>
+              ))}
+            </div>
+
+            <ul className="mt-12 grid gap-x-12 md:grid-cols-2">
+              {others.map((s) => (
+                <li key={s.id} className="flex gap-5 border-t border-line py-7">
+                  <ServiceIcon id={s.id} className="mt-1 size-7 shrink-0 text-olive" />
+                  <div>
+                    <h3 className="text-[1.4rem]">{s.title}</h3>
+                    <p className="mt-1.5 text-ink/80">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" aria-labelledby="about-title" className="bg-stone py-20 lg:py-28">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
             <div>
-              <Eyebrow>אודות</Eyebrow>
-              <h2 id="about-title" className="font-serif text-4xl font-bold leading-tight lg:text-[2.75rem]">
-                ניסיון, יסודיות
-                <br />
-                ויחס חם לכל לקוח
+              <h2 id="about-title" className={h2}>
+                ניסיון, יסודיות ויחס חם
               </h2>
-              <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">
+              <div className="mt-6 max-w-[38rem] space-y-4 text-lg leading-relaxed text-ink/85">
                 <p>
                   עורכת הדין שרה מיכל אדרי בעלת ניסיון של שנים רבות בתחומי המשפט האזרחי והמשפחתי, ומתמחה בטיפול בתיקים
                   מורכבים בגישה אישית ובסבלנות.
@@ -130,197 +161,115 @@ export default function Home() {
                   החלטות משפטיות הן לעיתים גם החלטות רגשיות, ולכן כל לקוח מקבל זמן, הקשבה והסבר מלא.
                 </p>
               </div>
-              <blockquote className="mt-10 border-s-2 border-brass ps-5">
-                <p className="font-serif text-xl leading-relaxed text-ink">
-                  ״עושה שלום במרומיו, הוא ברחמיו יעשה שלום עלינו ועל כל עמו ישראל ואמרו אמן״
-                </p>
-                <footer className="mt-2 text-base text-muted">(איוב כ״ה)</footer>
-              </blockquote>
-            </div>
-
-            <div>
-              <h3 className="sr-only">הערכים שלנו</h3>
-              <ul className="grid gap-4 sm:grid-cols-2">
-                {VALUES.map((v, i) => (
-                  <li key={v.t} className="rounded-2xl border border-line bg-ivory p-6">
-                    <span className="font-serif text-3xl font-bold text-brass" aria-hidden>
-                      0{i + 1}
-                    </span>
-                    <p className="mt-2 text-xl font-bold">{v.t}</p>
-                    <p className="mt-1 text-ink-soft">{v.d}</p>
-                  </li>
+              <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                {VALUES.map((v) => (
+                  <div key={v.t} className="border-s-2 border-olive ps-4">
+                    <dt className="text-xl font-semibold">{v.t}</dt>
+                    <dd className="mt-1 text-ink/80">{v.d}</dd>
+                  </div>
                 ))}
-              </ul>
+              </dl>
             </div>
+
+            <figure className="self-center rounded-[1.5rem] bg-ink p-8 text-white sm:p-10">
+              <Image src="/moz.png" alt="" width={72} height={54} className="h-12 w-auto rounded-md bg-white p-1.5" />
+              <blockquote className="mt-6 text-[1.6rem] font-medium leading-snug sm:text-[1.85rem]">
+                עושה שלום במרומיו, הוא ברחמיו יעשה שלום עלינו ועל כל עמו ישראל ואמרו אמן
+              </blockquote>
+              <figcaption className="mt-4 text-white/70">איוב כ״ה</figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* ── Services ───────────────────────────────────── */}
-        <section id="services" aria-labelledby="services-title" className="py-20 lg:py-28">
-          <div className="mx-auto max-w-6xl px-5">
-            <div className="max-w-2xl">
-              <Eyebrow>תחומי עיסוק</Eyebrow>
-              <h2 id="services-title" className="font-serif text-4xl font-bold leading-tight lg:text-[2.75rem]">
-                שירותים משפטיים לכל שלב בחיים
-              </h2>
-              <p className="mt-4 text-lg text-ink-soft">מתכנון מסודר של העתיד ועד ליווי בעסקה או בהליך. בחרו תחום ונדבר.</p>
-            </div>
-
-            <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {SERVICES.map((s) => (
-                <li key={s.id} className="group flex flex-col rounded-2xl border border-line bg-paper p-7 transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(24,34,47,0.35)]">
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-brass-soft text-brass">
-                    <ServiceIcon id={s.id} />
-                  </span>
-                  <h3 className="mt-5 font-serif text-2xl font-bold">{s.title}</h3>
-                  <p className="mt-2 flex-1 text-ink-soft">{s.text}</p>
-                  <a
-                    href={whatsappLink(`שלום עו״ד אדרי, אשמח לייעוץ בנושא ${s.title}.`)}
-                    target="_blank"
-                    rel="noopener"
-                    className="mt-5 inline-flex items-center gap-2 font-semibold text-brass underline-offset-4 hover:underline"
-                  >
-                    לייעוץ בנושא {s.short}
-                    <ArrowIcon className="size-4 transition-transform group-hover:-translate-x-1" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ── CTA band ───────────────────────────────────── */}
-        <section aria-labelledby="cta-title" className="bg-ink text-white">
-          <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-16 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 id="cta-title" className="font-serif text-3xl font-bold leading-snug lg:text-4xl">
-                רוצים לסדר צוואה או ייפוי כוח מתמשך?
-              </h2>
-              <p className="mt-3 text-lg text-white/80">שיחה אחת עושה סדר. ספרו לנו במה מדובר ונחזור אליכם בהקדם.</p>
-            </div>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-4 text-lg font-bold text-ink transition-colors hover:bg-brass-soft">
-                <PhoneIcon />
-                <span dir="ltr">{PHONE_DISPLAY}</span>
-              </a>
-              <a href={whatsappLink()} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-white/70 px-7 py-3.5 text-lg font-bold text-white transition-colors hover:bg-white/10">
-                <WhatsAppIcon />
-                וואטסאפ
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Process ────────────────────────────────────── */}
+        {/* Process: a real sequence, so numbers belong here */}
         <section id="process" aria-labelledby="process-title" className="py-20 lg:py-28">
           <div className="mx-auto max-w-6xl px-5">
-            <Eyebrow>איך זה עובד</Eyebrow>
-            <h2 id="process-title" className="font-serif text-4xl font-bold leading-tight lg:text-[2.75rem]">
-              שלושה צעדים פשוטים
+            <h2 id="process-title" className={h2}>
+              איך זה עובד
             </h2>
-            <ol className="mt-12 grid gap-8 md:grid-cols-3">
+            <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
               {STEPS.map((s, i) => (
-                <li key={s.t} className="relative border-t-2 border-line pt-7">
-                  <span className="absolute -top-[2px] start-0 h-[2px] w-16 bg-brass" aria-hidden />
-                  <span className="font-serif text-5xl font-bold text-brass">{i + 1}</span>
-                  <h3 className="mt-3 text-2xl font-bold">{s.t}</h3>
-                  <p className="mt-2 text-ink-soft">{s.d}</p>
+                <li key={s.t}>
+                  <div className="flex items-center gap-4">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-xl font-semibold text-white">
+                      {i + 1}
+                    </span>
+                    <span className="h-px flex-1 bg-line" aria-hidden />
+                  </div>
+                  <h3 className="mt-5 text-2xl">{s.t}</h3>
+                  <p className="mt-2 text-ink/80">{s.d}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* ── FAQ ────────────────────────────────────────── */}
-        <section id="faq" aria-labelledby="faq-title" className="border-y border-line bg-paper py-20 lg:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr]">
+        {/* FAQ */}
+        <section id="faq" aria-labelledby="faq-title" className="border-t border-line py-20 lg:py-28">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
-              <Eyebrow>שאלות נפוצות</Eyebrow>
-              <h2 id="faq-title" className="font-serif text-4xl font-bold leading-tight lg:text-[2.75rem]">
-                תשובות לשאלות ששואלים אותנו
+              <h2 id="faq-title" className={h2}>
+                שאלות נפוצות
               </h2>
-              <p className="mt-4 text-lg text-ink-soft">לא מצאתם תשובה? אפשר פשוט לשאול.</p>
-              <a href={whatsappLink("שלום עו״ד אדרי, יש לי שאלה:")} target="_blank" rel="noopener" className={`${btnWa} mt-6`}>
+              <p className="mt-3 text-lg text-muted">לא מצאתם תשובה? אפשר פשוט לשאול.</p>
+              <a
+                href={whatsappLink("שלום עו״ד אדרי, יש לי שאלה:")}
+                target="_blank"
+                rel="noopener"
+                className="mt-6 inline-flex items-center gap-2.5 rounded-full border-2 border-wa px-6 py-3 text-lg font-semibold text-wa transition-colors hover:bg-wa hover:text-white"
+              >
                 <WhatsAppIcon />
                 שאלו בוואטסאפ
               </a>
             </div>
-            <div className="divide-y divide-line border-y border-line">
+            <div className="border-b border-line">
               {FAQ.map((f) => (
-                <details key={f.q} className="group py-1">
-                  <summary className="flex items-center justify-between gap-6 py-5 text-xl font-bold">
+                <details key={f.q} className="border-t border-line">
+                  <summary className="flex items-center justify-between gap-6 py-6 text-xl font-semibold">
                     {f.q}
-                    <span className="faq-icon flex size-9 shrink-0 items-center justify-center rounded-full border border-line text-brass transition-transform" aria-hidden>
+                    <span className="faq-icon flex size-10 shrink-0 items-center justify-center rounded-full bg-stone text-ink transition-transform" aria-hidden>
                       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M12 5v14M5 12h14" />
                       </svg>
                     </span>
                   </summary>
-                  <p className="pb-6 text-lg leading-relaxed text-ink-soft">{f.a}</p>
+                  <p className="max-w-[44rem] pb-7 text-lg leading-relaxed text-ink/85">{f.a}</p>
                 </details>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── Contact ────────────────────────────────────── */}
-        <section id="contact" aria-labelledby="contact-title" className="py-20 lg:py-28">
+        {/* Contact */}
+        <section id="contact" aria-labelledby="contact-title" className="bg-ink py-20 text-white lg:py-28">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
-              <Eyebrow>צור קשר</Eyebrow>
-              <h2 id="contact-title" className="font-serif text-4xl font-bold leading-tight lg:text-[2.75rem]">
+              <h2 id="contact-title" className={h2}>
                 נשמח לשמוע מכם
               </h2>
-              <p className="mt-4 text-lg text-ink-soft">
-                השאירו פרטים ונחזור אליכם, או צרו קשר ישירות. הפגישות מתקיימות במשרד או בשיחה טלפונית.
+              <p className="mt-4 max-w-md text-lg text-white/80">
+                השאירו שם וטלפון ונחזור אליכם, או צרו קשר ישירות.
               </p>
-
-              <ul className="mt-8 space-y-3">
-                <li>
-                  <a href={`tel:${PHONE_TEL}`} className="flex items-center gap-4 rounded-2xl border border-line bg-paper p-5 transition-colors hover:border-brass">
-                    <span className="flex size-11 items-center justify-center rounded-full bg-ink text-white"><PhoneIcon /></span>
-                    <span>
-                      <span className="block text-base text-muted">טלפון</span>
-                      <span dir="ltr" className="block text-xl font-bold">{PHONE_DISPLAY}</span>
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a href={whatsappLink()} target="_blank" rel="noopener" className="flex items-center gap-4 rounded-2xl border border-line bg-paper p-5 transition-colors hover:border-wa">
-                    <span className="flex size-11 items-center justify-center rounded-full bg-wa text-white"><WhatsAppIcon /></span>
-                    <span>
-                      <span className="block text-base text-muted">וואטסאפ</span>
-                      <span className="block text-xl font-bold">שלחו הודעה</span>
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${EMAIL}`} className="flex items-center gap-4 rounded-2xl border border-line bg-paper p-5 transition-colors hover:border-brass">
-                    <span className="flex size-11 items-center justify-center rounded-full bg-brass-soft text-brass"><MailIcon /></span>
-                    <span className="min-w-0">
-                      <span className="block text-base text-muted">דוא״ל</span>
-                      <span dir="ltr" className="block truncate text-lg font-bold">{EMAIL}</span>
-                    </span>
-                  </a>
-                </li>
-              </ul>
-
-              <div className="mt-8 rounded-2xl border border-line p-6">
-                <h3 className="flex items-center gap-2 text-xl font-bold">
-                  <ClockIcon className="size-5 text-brass" />
-                  שעות פעילות
-                </h3>
-                <dl className="mt-4 space-y-2 text-lg">
-                  <div className="flex justify-between gap-4"><dt className="text-ink-soft">א׳ – ה׳</dt><dd className="font-semibold">9:00 – 18:00</dd></div>
-                  <div className="flex justify-between gap-4"><dt className="text-ink-soft">יום ו׳</dt><dd className="font-semibold">בתיאום מראש</dd></div>
-                  <div className="flex justify-between gap-4"><dt className="text-ink-soft">שבת</dt><dd className="font-semibold">סגור</dd></div>
-                </dl>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-white px-6 py-4 text-lg font-semibold text-ink transition-colors hover:bg-sage">
+                  <PhoneIcon />
+                  <span dir="ltr">{PHONE_DISPLAY}</span>
+                </a>
+                <a href={whatsappLink()} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-wa px-6 py-4 text-lg font-semibold text-white transition-colors hover:bg-[#146b3e]">
+                  <WhatsAppIcon />
+                  וואטסאפ
+                </a>
               </div>
+              <dl className="mt-10 space-y-2 text-lg">
+                <div className="flex max-w-xs justify-between gap-4"><dt className="text-white/70">א׳–ה׳</dt><dd dir="ltr">9:00–18:00</dd></div>
+                <div className="flex max-w-xs justify-between gap-4"><dt className="text-white/70">יום ו׳</dt><dd>בתיאום מראש</dd></div>
+                <div className="flex max-w-xs justify-between gap-4"><dt className="text-white/70">שבת</dt><dd>סגור</dd></div>
+              </dl>
             </div>
 
-            <div className="rounded-[1.75rem] border border-line bg-paper p-6 shadow-[0_30px_60px_-40px_rgba(24,34,47,0.4)] sm:p-10">
-              <h3 className="font-serif text-2xl font-bold">השאירו פרטים</h3>
-              <p className="mb-7 mt-1 text-ink-soft">רק שם וטלפון, וחוזרים אליכם.</p>
+            <div className="rounded-[1.5rem] bg-paper p-6 text-ink sm:p-10">
+              <h3 className="text-2xl">השאירו פרטים</h3>
+              <p className="mb-7 mt-1 text-muted">נחזור אליכם בהקדם האפשרי.</p>
               <ContactForm />
             </div>
           </div>

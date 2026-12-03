@@ -7,8 +7,8 @@ import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
 import { PhoneIcon } from "./Icons";
 
 const NAV = [
-  { href: "/#about", label: "אודות" },
   { href: "/#services", label: "תחומי עיסוק" },
+  { href: "/#about", label: "אודות" },
   { href: "/#process", label: "איך זה עובד" },
   { href: "/#faq", label: "שאלות נפוצות" },
   { href: "/#contact", label: "צור קשר" },
@@ -18,21 +18,21 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ivory/90 backdrop-blur supports-[backdrop-filter]:bg-ivory/80">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5">
         <Link href="/" className="flex items-center gap-3">
           <Image src="/moz.png" alt="" width={44} height={33} className="h-8 w-auto" />
           <span className="leading-tight">
-            <span className="block font-serif text-lg font-bold text-ink">שרה מיכל אדרי</span>
+            <span className="block text-lg font-semibold text-ink">שרה מיכל אדרי</span>
             <span className="block text-sm text-muted">עורכת דין</span>
           </span>
         </Link>
 
         <nav aria-label="ניווט ראשי" className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-[1.02rem] text-ink-soft">
+          <ul className="flex items-center gap-7 text-[1.02rem] text-ink/80">
             {NAV.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="py-2 transition-colors hover:text-brass">
+                <a href={n.href} className="py-2 transition-colors hover:text-olive">
                   {n.label}
                 </a>
               </li>
@@ -43,7 +43,7 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <a
             href={`tel:${PHONE_TEL}`}
-            className="hidden items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-semibold text-white transition-colors hover:bg-navy sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-semibold text-white transition-colors hover:bg-olive sm:inline-flex"
           >
             <PhoneIcon className="size-4" />
             <span dir="ltr">{PHONE_DISPLAY}</span>

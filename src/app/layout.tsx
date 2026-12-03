@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Assistant, Frank_Ruhl_Libre } from "next/font/google";
+import { IBM_Plex_Sans_Hebrew } from "next/font/google";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
 import { EMAIL, OFFICE_NAME, PHONE_TEL, SERVICES } from "@/lib/contact";
@@ -16,17 +16,10 @@ const googleSiteVerification =
     ? fromEnv
     : GOOGLE_SITE_VERIFICATION_DEFAULT;
 
-const body = Assistant({
-  variable: "--font-body",
+const plex = IBM_Plex_Sans_Hebrew({
+  variable: "--font-plex",
   subsets: ["hebrew", "latin"],
-  weight: ["400", "600", "700"],
-  display: "swap",
-});
-
-const display = Frank_Ruhl_Libre({
-  variable: "--font-display",
-  subsets: ["hebrew", "latin"],
-  weight: ["500", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -78,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#18222f",
+  themeColor: "#1c2a21",
   width: "device-width",
   initialScale: 1,
 };
@@ -149,9 +142,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="he" dir="rtl" className={`${body.variable} ${display.variable}`}>
+    <html lang="he" dir="rtl" className={plex.variable}>
       <head>
-        <meta name="msapplication-TileColor" content="#18222f" />
+        <meta name="msapplication-TileColor" content="#1c2a21" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
