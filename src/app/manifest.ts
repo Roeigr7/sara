@@ -1,35 +1,21 @@
 import type { MetadataRoute } from "next";
 
-/** PWA manifest; icon is also used by browsers for bookmarks / install. */
+/** Web app manifest; icons are used by browsers for bookmarks / home screen. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "עורכת דין שרה מיכל אדרי",
-    short_name: "שרה אדרי",
-    description:
-      "שירות משפטי מקצועי — משפט אזרחי, מעמד אישי, צוואות, ייפוי כוח מתמשך ונדל״ן",
+    short_name: "עו״ד שרה אדרי",
+    description: "שירות משפטי מקצועי: צוואות, ייפוי כוח מתמשך, מעמד אישי, נדל״ן ומשפט אזרחי",
+    lang: "he",
+    dir: "rtl",
     start_url: "/",
     display: "browser",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    background_color: "#f8f5ef",
+    theme_color: "#18222f",
     icons: [
-      {
-        src: "/moz.png",
-        type: "image/png",
-        sizes: "48x48",
-        purpose: "any",
-      },
-      {
-        src: "/moz.png",
-        type: "image/png",
-        sizes: "192x192",
-        purpose: "any",
-      },
-      {
-        src: "/moz.png",
-        type: "image/png",
-        sizes: "512x512",
-        purpose: "any",
-      },
+      { src: "/icon-192.png", type: "image/png", sizes: "192x192", purpose: "any" },
+      { src: "/icon-512.png", type: "image/png", sizes: "512x512", purpose: "any" },
+      { src: "/icon-512.png", type: "image/png", sizes: "512x512", purpose: "maskable" },
     ],
   };
 }
